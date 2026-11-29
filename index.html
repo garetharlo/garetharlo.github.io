@@ -421,6 +421,11 @@
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(139, 92, 246, 0.18);
     }
 
+    .glow-fretsync:hover {
+      border-color: rgba(255, 115, 36, 0.55);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(255, 115, 36, 0.2);
+    }
+
     /* Desktop Screenshot Frame */
     .screen-frame {
       border-radius: 14px;
@@ -851,10 +856,10 @@
         <div class="hero-head">
           <h1 class="hero-title">Things I built</h1>
           <p class="hero-copy">
-            Five real apps, dashboards, and service desk tools built with AI, shown with real dark-mode screenshots, reports, and charts.
+            Six real apps, dashboards, and service desk tools built with AI, shown with real dark-mode screenshots, reports, and charts.
           </p>
           <a href="#projects" class="primary-cta">
-            Explore the five builds
+            Explore the six builds
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M10 4V16M5 11L10 16L15 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -887,10 +892,10 @@
     <section class="section" id="projects">
       <div class="wrap">
         <div class="section-header">
-          <h2 class="section-title">Five projects in the wild</h2>
+          <h2 class="section-title">Six projects in the wild</h2>
           <div class="segmented" role="radiogroup" aria-label="Filter projects">
             <input type="radio" name="projectFilter" id="filterAll" value="all" checked>
-            <label for="filterAll">All five</label>
+            <label for="filterAll">All six</label>
             <input type="radio" name="projectFilter" id="filterPersonal" value="personal">
             <label for="filterPersonal">Personal</label>
             <input type="radio" name="projectFilter" id="filterWork" value="work">
@@ -1019,8 +1024,37 @@
             </div>
           </article>
 
-          <!-- 4. DeskScribe -->
-          <article class="project-row is-reversed" id="deskscribe" data-category="work">
+          <!-- 4. FretSync -->
+          <article class="project-row is-reversed" id="fretsync" data-category="personal">
+            <div class="project-stage glow-fretsync">
+              <div class="screen-frame">
+                <img id="fretsyncImg" class="zoomable" src="screenshots/fretsync-fretboard.png" alt="FretSync interactive 22-fret fretboard view">
+              </div>
+              <div class="stage-bar">
+                <div class="switcher" role="group" aria-label="FretSync screens">
+                  <button type="button" aria-pressed="true" data-fret-src="screenshots/fretsync-fretboard.png" data-fret-alt="FretSync interactive 22-fret fretboard view">Fretboard</button>
+                  <button type="button" aria-pressed="false" data-fret-src="screenshots/fretsync-tuner.png" data-fret-alt="FretSync live guitar tuner">Tuner</button>
+                  <button type="button" aria-pressed="false" data-fret-src="screenshots/fretsync-home.png" data-fret-alt="FretSync home dashboard">Home</button>
+                </div>
+                <span>Click image to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Personal · Tablet and web guitar app</p>
+              <h3 class="project-name">FretSync</h3>
+              <p class="project-desc">
+                A guitar practice studio built for my tablet and laptop, pairing scrolling tabs over a real fretboard with a live tuner, scales, jam tracks, and technique drills.
+              </p>
+              <ul class="project-points">
+                <li>Interactive 22-fret neck with scales, chords, arpeggios, and capo positions</li>
+                <li>Built-in tuner, metronome, fretboard memory game, and ear training</li>
+                <li>Dark Forge and Amber interface built for distraction-free practice</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 5. DeskScribe -->
+          <article class="project-row" id="deskscribe" data-category="work">
             <div class="project-stage glow-deskscribe">
               <div class="screen-frame is-contain">
                 <img class="zoomable" src="assets/deskscribe-preview.png" alt="DeskScribe monthly service review 3-page report preview">
@@ -1049,8 +1083,8 @@
             </div>
           </article>
 
-          <!-- 5. Delivery Analytics -->
-          <article class="project-row" id="delivery" data-category="work">
+          <!-- 6. Delivery Analytics -->
+          <article class="project-row is-reversed" id="delivery" data-category="work">
             <div class="project-stage glow-delivery">
               <div class="screen-frame is-contain">
                 <img id="deliveryImg" class="zoomable" src="assets/delivery-pareto.png" alt="Delivery Analytics effort by category chart">
@@ -1257,7 +1291,18 @@
         });
       });
 
-      /* 4. Delivery Analytics Chart Switcher */
+      /* 4. FretSync Switcher */
+      const fretsyncImg = document.getElementById('fretsyncImg');
+      const fretBtns = document.querySelectorAll('[data-fret-src]');
+      fretBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          fretsyncImg.src = btn.dataset.fretSrc;
+          fretsyncImg.alt = btn.dataset.fretAlt;
+          fretBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      /* 5. Delivery Analytics Chart Switcher */
       const deliveryImg = document.getElementById('deliveryImg');
       const deliveryBtns = document.querySelectorAll('[data-delivery-src]');
       deliveryBtns.forEach(function (btn) {
