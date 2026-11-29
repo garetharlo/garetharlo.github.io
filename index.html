@@ -449,6 +449,11 @@
       padding: 8px;
     }
 
+    .screen-frame.is-contain-dark img {
+      object-fit: contain;
+      background-color: #090D18;
+    }
+
     .screen-frame:hover img {
       transform: scale(1.018);
     }
@@ -1027,12 +1032,12 @@
           <!-- 4. FretSync -->
           <article class="project-row is-reversed" id="fretsync" data-category="personal">
             <div class="project-stage glow-fretsync">
-              <div class="screen-frame">
-                <img id="fretsyncImg" class="zoomable" src="screenshots/fretsync-song.png" alt="FretSync play-along song fretboard and tempo controls">
+              <div class="screen-frame is-contain-dark">
+                <img id="fretsyncImg" class="zoomable" src="screenshots/fretsync-tab.jpg" alt="FretSync scrolling tab over waveform and live fretboard">
               </div>
               <div class="stage-bar">
                 <div class="switcher" role="group" aria-label="FretSync screens">
-                  <button type="button" aria-pressed="true" data-fret-src="screenshots/fretsync-song.png" data-fret-alt="FretSync play-along song fretboard and tempo controls">Play along</button>
+                  <button type="button" aria-pressed="true" data-fret-src="screenshots/fretsync-tab.jpg" data-fret-alt="FretSync scrolling tab over waveform and live fretboard">Play along</button>
                   <button type="button" aria-pressed="false" data-fret-src="screenshots/fretsync-fretboard.png" data-fret-alt="FretSync interactive 22-fret fretboard view">Fretboard</button>
                   <button type="button" aria-pressed="false" data-fret-src="screenshots/fretsync-tuner.png" data-fret-alt="FretSync live guitar tuner">Tuner</button>
                   <button type="button" aria-pressed="false" data-fret-src="screenshots/fretsync-home.png" data-fret-alt="FretSync home dashboard">Home</button>
@@ -1057,11 +1062,14 @@
           <!-- 5. DeskScribe -->
           <article class="project-row" id="deskscribe" data-category="work">
             <div class="project-stage glow-deskscribe">
-              <div class="screen-frame is-contain">
-                <img class="zoomable" src="assets/deskscribe-preview.png" alt="DeskScribe monthly service review 3-page report preview">
+              <div class="screen-frame" id="deskscribeFrame">
+                <img id="deskscribeImg" class="zoomable" src="screenshots/deskscribe-app.png" alt="DeskScribe desktop app interface">
               </div>
               <div class="stage-bar">
-                <span>Real sample output (3-page review)</span>
+                <div class="switcher" role="group" aria-label="DeskScribe views">
+                  <button type="button" aria-pressed="true" data-desk-src="screenshots/deskscribe-app.png" data-desk-alt="DeskScribe desktop app interface" data-desk-contain="false">App</button>
+                  <button type="button" aria-pressed="false" data-desk-src="assets/deskscribe-preview.png" data-desk-alt="DeskScribe monthly service review 3-page report preview" data-desk-contain="true">Sample report</button>
+                </div>
                 <span>Click image to enlarge</span>
               </div>
             </div>
@@ -1303,7 +1311,20 @@
         });
       });
 
-      /* 5. Delivery Analytics Chart Switcher */
+      /* 5. DeskScribe Switcher */
+      const deskscribeImg = document.getElementById('deskscribeImg');
+      const deskscribeFrame = document.getElementById('deskscribeFrame');
+      const deskBtns = document.querySelectorAll('[data-desk-src]');
+      deskBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          deskscribeImg.src = btn.dataset.deskSrc;
+          deskscribeImg.alt = btn.dataset.deskAlt;
+          deskscribeFrame.classList.toggle('is-contain', btn.dataset.deskContain === 'true');
+          deskBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      /* 6. Delivery Analytics Chart Switcher */
       const deliveryImg = document.getElementById('deliveryImg');
       const deliveryBtns = document.querySelectorAll('[data-delivery-src]');
       deliveryBtns.forEach(function (btn) {
