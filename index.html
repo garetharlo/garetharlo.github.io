@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gareth | Things I Built</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070B;
+      --surface: #0E111B;
+      --surface-elevated: #141927;
+      --ink: #F4F6FB;
+      --ink-muted: #A4AEBF;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(124, 196, 255, 0.34);
+      --accent: #3B82F6;
+      --accent-mint: #4CE0A8;
+
+      /* Strictly 3 body font sizes below the hero */
+      --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+
+      --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+
+      --radius-lg: 26px;
+      --radius-md: 16px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: min(1220px, calc(100% - 36px));
+      --mx: 50%;
+      --my: 18%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Live cursor-tracking spotlight layer */
+    .spotlight-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(680px circle at var(--mx) var(--my), rgba(59, 130, 246, 0.2), transparent 60%),
+        radial-gradient(560px circle at 84% 12%, rgba(76, 224, 168, 0.14), transparent 55%),
+        radial-gradient(500px circle at 14% 78%, rgba(99, 102, 241, 0.12), transparent 58%);
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 0;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), padding 200ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: #06070B;
+      border-bottom-color: var(--border);
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3B82F6, #4CE0A8);
+      box-shadow: 0 0 14px rgba(76, 224, 168, 0.7);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 124px 0 64px;
+    }
+
+    .wrap {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .hero-head {
+      text-align: center;
+      max-width: 980px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8.4vw, 7.2rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+      background: linear-gradient(125deg, #FFFFFF 18%, #7CC4FF 60%, #4CE0A8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 52ch;
+      margin: 0 auto 28px;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3B82F6, #4CE0A8);
+      color: #06070B;
+      font-size: var(--text-body);
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 0 36px rgba(59, 130, 246, 0.42);
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .primary-cta:hover,
+    .primary-cta:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(76, 224, 168, 0.55);
+    }
+
+    .primary-cta svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .primary-cta:hover svg {
+      transform: translateY(2px);
+    }
+
+    /* Multi-device Cinema Hero Stage */
+    .hero-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr 0.72fr;
+      gap: 24px;
+      align-items: center;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(124, 196, 255, 0.24);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 64px rgba(59, 130, 246, 0.14);
+    }
+
+    .device-link {
+      display: block;
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .device-link:hover {
+      transform: perspective(900px) rotateX(2.5deg) rotateY(-3.5deg) translateY(-6px);
+    }
+
+    .laptop-shell {
+      border-radius: 18px;
+      padding: 10px;
+      background-color: #111624;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .laptop-shell img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+    }
+
+    .phone-shell {
+      border-radius: 30px;
+      padding: 8px;
+      background-color: #111624;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .phone-shell img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 22px;
+    }
+
+    .device-label {
+      margin: 12px 0 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Projects Section */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 88px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 56px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    /* Connected segmented filter */
+    .segmented {
+      display: inline-flex;
+      background-color: var(--surface);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+      user-select: none;
+    }
+
+    .segmented input:checked + label {
+      background: linear-gradient(135deg, #3B82F6, #4CE0A8);
+      color: #06070B;
+      font-weight: 700;
+    }
+
+    .segmented input:focus-visible + label {
+      outline: 2px solid #7CC4FF;
+      outline-offset: 2px;
+    }
+
+    /* Editorial Project Rows */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .project-row.is-reversed .project-stage {
+      order: 2;
+    }
+
+    .project-row.is-hidden {
+      display: none;
+    }
+
+    /* Luminous Cinema Stage Cards */
+    .project-stage {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+    }
+
+    .project-stage:hover {
+      transform: translateY(-4px);
+    }
+
+    .glow-vimra:hover {
+      border-color: rgba(76, 224, 168, 0.5);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(76, 224, 168, 0.16);
+    }
+
+    .glow-android:hover {
+      border-color: rgba(251, 146, 60, 0.5);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(251, 146, 60, 0.16);
+    }
+
+    .glow-german:hover {
+      border-color: rgba(250, 204, 21, 0.5);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(250, 204, 21, 0.14);
+    }
+
+    .glow-deskscribe:hover {
+      border-color: rgba(124, 196, 255, 0.5);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(59, 130, 246, 0.18);
+    }
+
+    .glow-delivery:hover {
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Desktop Screenshot Frame */
+    .screen-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #0D1018;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: zoom-in;
+    }
+
+    .screen-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .screen-frame.is-contain img {
+      object-fit: contain;
+      background-color: #FFFFFF;
+      padding: 8px;
+    }
+
+    .screen-frame:hover img {
+      transform: scale(1.018);
+    }
+
+    /* Dual Phone Showcase for Android Apps */
+    .dual-phone-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .phone-primary {
+      width: 224px;
+      border-radius: 32px;
+      padding: 8px;
+      background-color: #0E121E;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .phone-primary:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .phone-secondary {
+      width: 184px;
+      border-radius: 28px;
+      padding: 7px;
+      background-color: #0E121E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0.88;
+      cursor: zoom-in;
+      transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
+    }
+
+    .phone-secondary:hover {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+
+    .phone-primary img,
+    .phone-secondary img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 24px;
+    }
+
+    .phone-secondary img {
+      border-radius: 20px;
+    }
+
+    /* Stage Controls Bar */
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .switcher-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background-color: rgba(255, 255, 255, 0.06);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .switcher button {
+      border: none;
+      background-color: transparent;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .switcher button:hover {
+      color: var(--ink);
+    }
+
+    .switcher button[aria-pressed="true"] {
+      background-color: #FFFFFF;
+      color: #06070B;
+      font-weight: 700;
+    }
+
+    /* Project Copy Side */
+    .project-info {
+      max-width: 54ch;
+    }
+
+    .project-meta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #7CC4FF;
+      margin: 0 0 10px;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .project-desc {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      font-size: var(--text-body);
+    }
+
+    .project-points {
+      margin: 0 0 22px;
+      padding-left: 20px;
+      color: var(--ink);
+      font-size: var(--text-body);
+      display: grid;
+      gap: 8px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .text-link {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent-mint);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .text-link:hover,
+    .text-link:focus-visible {
+      color: #FFFFFF;
+    }
+
+    /* How I Build Band */
+    .principles-band {
+      position: relative;
+      z-index: 1;
+      padding: 88px 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(59, 130, 246, 0.04));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+
+    .principle {
+      padding-top: 20px;
+      border-top: 2px solid var(--accent);
+    }
+
+    .principle h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .principle p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0 48px;
+    }
+
+    .footer-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 10px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      font-size: var(--text-body);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .back-top {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Full-size Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background-color: rgba(6, 7, 11, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: min(1160px, 94vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .lightbox-close {
+      background-color: #FFFFFF;
+      color: #06070B;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      background-color: #0D1018;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero {
+        padding: 108px 0 48px;
+      }
+
+      .hero-stage {
+        grid-template-columns: 1fr 1fr;
+        padding: 22px;
+      }
+
+      .hero-stage .device-link:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .project-row.is-reversed .project-stage {
+        order: 0;
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .section,
+      .principles-band {
+        padding: 64px 0;
+      }
+
+      .segmented {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .segmented label {
+        flex: 1;
+        text-align: center;
+        padding: 9px 10px;
+      }
+
+      .dual-phone-stage {
+        gap: 12px;
+      }
+
+      .phone-primary {
+        width: 54%;
+      }
+
+      .phone-secondary {
+        width: 44%;
+      }
+
+      .switcher {
+        border-radius: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="spotlight-layer" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand">Gareth<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#how-i-build">How I build</a></li>
+          <li><a href="https://github.com/garetharlo" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1 class="hero-title">Things I built</h1>
+          <p class="hero-copy">
+            Five real apps, dashboards, and service desk tools built with AI, shown with real dark-mode screenshots, reports, and charts.
+          </p>
+          <a href="#projects" class="primary-cta">
+            Explore the five builds
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4V16M5 11L10 16L15 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-stage">
+          <a href="#vimra" class="device-link">
+            <div class="laptop-shell">
+              <img src="assets/vimra-start-dark.png" alt="Vimra Health Dashboard night mode">
+            </div>
+            <p class="device-label">Vimra Health Dashboard</p>
+          </a>
+          <a href="#vimra-android" class="device-link">
+            <div class="phone-shell">
+              <img src="screenshots/vimra-01-today-dark.png" alt="Vimra Android app today screen">
+            </div>
+            <p class="device-label">Vimra Android</p>
+          </a>
+          <a href="#german" class="device-link">
+            <div class="phone-shell">
+              <img src="screenshots/02-home.png" alt="German Learning App home screen">
+            </div>
+            <p class="device-label">German Learning App</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 class="section-title">Five projects in the wild</h2>
+          <div class="segmented" role="radiogroup" aria-label="Filter projects">
+            <input type="radio" name="projectFilter" id="filterAll" value="all" checked>
+            <label for="filterAll">All five</label>
+            <input type="radio" name="projectFilter" id="filterPersonal" value="personal">
+            <label for="filterPersonal">Personal</label>
+            <input type="radio" name="projectFilter" id="filterWork" value="work">
+            <label for="filterWork">Work tools</label>
+          </div>
+        </div>
+
+        <div class="project-list">
+          <!-- 1. Vimra Health Dashboard -->
+          <article class="project-row" id="vimra" data-category="personal">
+            <div class="project-stage glow-vimra">
+              <div class="screen-frame">
+                <img id="vimraDashImg" class="zoomable" src="assets/vimra-start-dark.png" alt="Vimra Health Dashboard overview in dark mode">
+              </div>
+              <div class="stage-bar">
+                <div class="switcher-row">
+                  <div class="switcher" role="group" aria-label="Vimra dashboard screen">
+                    <button type="button" aria-pressed="true" data-dash-view="start">Start</button>
+                    <button type="button" aria-pressed="false" data-dash-view="sleep">Sleep</button>
+                    <button type="button" aria-pressed="false" data-dash-view="labs">Labs</button>
+                  </div>
+                  <div class="switcher" role="group" aria-label="Vimra dashboard theme">
+                    <button type="button" aria-pressed="true" data-dash-theme="dark">Dark</button>
+                    <button type="button" aria-pressed="false" data-dash-theme="light">Light</button>
+                  </div>
+                </div>
+                <span>Click image to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Personal · Local desktop dashboard</p>
+              <h3 class="project-name">Vimra Health Dashboard</h3>
+              <p class="project-desc">
+                A local-first health dashboard that brings resting heart rate, sleep, recovery, and lab trends into one clear screen with full dark and light modes.
+              </p>
+              <ul class="project-points">
+                <li>Runs privately on my own machine with zero cloud health tracking</li>
+                <li>Switch across 4-week, 3-month, 6-month, and multi-year trends</li>
+                <li>Shown here with public demo data from the GitHub repository</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/garetharlo/Vimra" target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Vimra Android App -->
+          <article class="project-row is-reversed" id="vimra-android" data-category="personal">
+            <div class="project-stage glow-android">
+              <div class="dual-phone-stage">
+                <div class="phone-primary">
+                  <img id="vimraPhoneMain" class="zoomable" src="screenshots/vimra-01-today-dark.png" alt="Vimra Android Today screen">
+                </div>
+                <div class="phone-secondary">
+                  <img id="vimraPhoneSide" class="zoomable" src="screenshots/vimra-03-trends-dark.png" alt="Vimra Android Trends screen">
+                </div>
+              </div>
+              <div class="stage-bar">
+                <div class="switcher-row">
+                  <div class="switcher" role="group" aria-label="Vimra Android screens">
+                    <button type="button" aria-pressed="true" data-vphone="today">Today</button>
+                    <button type="button" aria-pressed="false" data-vphone="sleep">Sleep</button>
+                    <button type="button" aria-pressed="false" data-vphone="trends">Trends</button>
+                    <button type="button" aria-pressed="false" data-vphone="training">Training</button>
+                    <button type="button" aria-pressed="false" data-vphone="insights">Insights</button>
+                  </div>
+                  <div class="switcher" role="group" aria-label="Vimra Android theme">
+                    <button type="button" aria-pressed="true" data-vtheme="dark">Dark</button>
+                    <button type="button" aria-pressed="false" data-vtheme="light">Light</button>
+                  </div>
+                </div>
+                <span>Click phone to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Personal · Android app</p>
+              <h3 class="project-name">Vimra Android App</h3>
+              <p class="project-desc">
+                The pocket companion to the Vimra dashboard, designed for fast daily check-ins, sleep sessions, training logs, and clear health insights on Android.
+              </p>
+              <ul class="project-points">
+                <li>Full dark and light themes built for morning and night check-ins</li>
+                <li>Covers Today, Sleep, Trends, Training, and Insights in one clean flow</li>
+                <li>Shown with example demo data, never real personal health records</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://garetharlo.github.io/vimra-privacy/" target="_blank" rel="noopener">Privacy policy</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. German Learning App -->
+          <article class="project-row" id="german" data-category="personal">
+            <div class="project-stage glow-german">
+              <div class="dual-phone-stage">
+                <div class="phone-primary">
+                  <img id="germanPhoneMain" class="zoomable" src="screenshots/02-home.png" alt="German Learning App home screen">
+                </div>
+                <div class="phone-secondary">
+                  <img id="germanPhoneSide" class="zoomable" src="screenshots/06-fragen-ueben-answer.png" alt="German Learning App answer feedback screen">
+                </div>
+              </div>
+              <div class="stage-bar">
+                <div class="switcher" role="group" aria-label="German Learning App screens">
+                  <button type="button" aria-pressed="true" data-gphone="home">Home</button>
+                  <button type="button" aria-pressed="false" data-gphone="topics">Topics</button>
+                  <button type="button" aria-pressed="false" data-gphone="question">Question</button>
+                  <button type="button" aria-pressed="false" data-gphone="answer">Feedback</button>
+                  <button type="button" aria-pressed="false" data-gphone="progress">Progress</button>
+                  <button type="button" aria-pressed="false" data-gphone="example">Example</button>
+                </div>
+                <span>Click phone to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Personal · Android language app</p>
+              <h3 class="project-name">German Learning App</h3>
+              <p class="project-desc">
+                A personal Android practice app for real spoken German, helping me practise real-life questions, track progress, and get instant answer feedback.
+              </p>
+              <ul class="project-points">
+                <li>Built around personal facts, interview practice, and real everyday topics</li>
+                <li>Shows clear corrections and example answers right after each attempt</li>
+                <li>Tracks steady progress without noisy game distractions</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 4. DeskScribe -->
+          <article class="project-row is-reversed" id="deskscribe" data-category="work">
+            <div class="project-stage glow-deskscribe">
+              <div class="screen-frame is-contain">
+                <img class="zoomable" src="assets/deskscribe-preview.png" alt="DeskScribe monthly service review 3-page report preview">
+              </div>
+              <div class="stage-bar">
+                <span>Real sample output (3-page review)</span>
+                <span>Click image to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Work tool · Automated service reviews</p>
+              <h3 class="project-name">DeskScribe</h3>
+              <p class="project-desc">
+                Turns a service desk ticket export into a finished monthly service review in Word and PDF, available in both English and German.
+              </p>
+              <ul class="project-points">
+                <li>Checks every figure twice and verifies written commentary against the numbers</li>
+                <li>Generates SLA tables, ticket volume charts, and priority breakdowns automatically</li>
+                <li>Produces ready-to-share Word and PDF reports in minutes</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/garetharlo/deskscribe/blob/main/examples/example-report-english.pdf" target="_blank" rel="noopener">English PDF sample</a>
+                <a class="text-link" href="https://github.com/garetharlo/deskscribe/blob/main/examples/example-report-german.pdf" target="_blank" rel="noopener">German PDF sample</a>
+                <a class="text-link" href="https://github.com/garetharlo/deskscribe" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Delivery Analytics -->
+          <article class="project-row" id="delivery" data-category="work">
+            <div class="project-stage glow-delivery">
+              <div class="screen-frame is-contain">
+                <img id="deliveryImg" class="zoomable" src="assets/delivery-pareto.png" alt="Delivery Analytics effort by category chart">
+              </div>
+              <div class="stage-bar">
+                <div class="switcher" role="group" aria-label="Delivery Analytics charts">
+                  <button type="button" aria-pressed="true" data-delivery-src="assets/delivery-pareto.png" data-delivery-alt="Where service desk hours go by category">Effort</button>
+                  <button type="button" aria-pressed="false" data-delivery-src="assets/delivery-reassignment.png" data-delivery-alt="Matched reassignment cost analysis">Reassignment</button>
+                  <button type="button" aria-pressed="false" data-delivery-src="assets/delivery-feasibility.png" data-delivery-alt="Automation feasibility split">Automation</button>
+                </div>
+                <span>Click chart to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Work tool · ITSM data analysis</p>
+              <h3 class="project-name">Delivery Analytics</h3>
+              <p class="project-desc">
+                An analysis of where service desk hours actually go, measuring effort economics, reassignment cost, and automation feasibility on public ITSM datasets.
+              </p>
+              <ul class="project-points">
+                <li>Pinpoints the top ticket categories consuming the largest share of elapsed hours</li>
+                <li>Compares matched tickets to isolate the true time cost of reassignments</li>
+                <li>Published as a live interactive findings page on GitHub Pages</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://garetharlo.github.io/delivery-analytics/" target="_blank" rel="noopener">Read live report</a>
+                <a class="text-link" href="https://github.com/garetharlo/delivery-analytics" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles-band" id="how-i-build">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 class="section-title">How I build with AI</h2>
+        </div>
+        <div class="principles-grid">
+          <div class="principle">
+            <h3>Start with a real annoyance</h3>
+            <p>Every project here began with something I genuinely wanted in my own week, from health tracking and German study to service desk reporting.</p>
+          </div>
+          <div class="principle">
+            <h3>Keep it simple and private</h3>
+            <p>I prefer focused tools that run right on my own computer or phone and keep personal and work information safely under my control.</p>
+          </div>
+          <div class="principle">
+            <h3>Check the real output</h3>
+            <p>A build only counts when I open it myself, inspect every screen and figure, and find that it actually saves time or makes things clearer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-hero">
+        <div>
+          <h2 class="footer-title">More builds on the way</h2>
+          <p class="footer-copy">
+            This showcase is my first website, built as a home for the tools I have made so far and the ideas still to come.
+          </p>
+        </div>
+        <a href="https://github.com/garetharlo" target="_blank" rel="noopener" class="primary-cta">Visit GitHub profile</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Gareth · Personal project showcase</span>
+        <a href="#top" class="back-top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-enlarge Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" id="lightboxClose">Close</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const header = document.getElementById('siteHeader');
+
+      window.addEventListener('scroll', function () {
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      /* Live cursor spotlight */
+      window.addEventListener('pointermove', function (e) {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        root.style.setProperty('--mx', x.toFixed(1) + '%');
+        root.style.setProperty('--my', y.toFixed(1) + '%');
+      }, { passive: true });
+
+      /* Filter projects */
+      const filterInputs = document.querySelectorAll('input[name="projectFilter"]');
+      const projectRows = document.querySelectorAll('.project-row');
+
+      filterInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+          const val = input.value;
+          projectRows.forEach(function (row) {
+            const match = val === 'all' || row.dataset.category === val;
+            row.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      /* 1. Vimra Dashboard Switcher (View + Dark/Light) */
+      let dashView = 'start';
+      let dashTheme = 'dark';
+      const vimraDashImg = document.getElementById('vimraDashImg');
+      const dashViewBtns = document.querySelectorAll('[data-dash-view]');
+      const dashThemeBtns = document.querySelectorAll('[data-dash-theme]');
+
+      function updateDashImg() {
+        const suffix = dashTheme === 'dark' ? '-dark.png' : '.png';
+        vimraDashImg.src = 'assets/vimra-' + dashView + suffix;
+        vimraDashImg.alt = 'Vimra Health Dashboard ' + dashView + ' screen in ' + dashTheme + ' mode';
+      }
+
+      dashViewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dashView = btn.dataset.dashView;
+          dashViewBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          updateDashImg();
+        });
+      });
+
+      dashThemeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dashTheme = btn.dataset.dashTheme;
+          dashThemeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          updateDashImg();
+        });
+      });
+
+      /* 2. Vimra Android Switcher (Screen + Dark/Light) */
+      const vimraAndroidPairs = {
+        today: { main: 'vimra-01-today', side: 'vimra-03-trends', label: 'Today and Trends' },
+        sleep: { main: 'vimra-02-sleep-session', side: 'vimra-06-insights-sleep', label: 'Sleep Session and Sleep Insights' },
+        trends: { main: 'vimra-03-trends', side: 'vimra-01-today', label: 'Trends and Today' },
+        training: { main: 'vimra-04-training', side: 'vimra-05-insights', label: 'Training and Insights' },
+        insights: { main: 'vimra-05-insights', side: 'vimra-06-insights-sleep', label: 'Insights and Sleep Insights' }
+      };
+      let vPhoneView = 'today';
+      let vPhoneTheme = 'dark';
+      const vimraPhoneMain = document.getElementById('vimraPhoneMain');
+      const vimraPhoneSide = document.getElementById('vimraPhoneSide');
+      const vPhoneBtns = document.querySelectorAll('[data-vphone]');
+      const vThemeBtns = document.querySelectorAll('[data-vtheme]');
+
+      function updateVimraPhones() {
+        const pair = vimraAndroidPairs[vPhoneView];
+        const suffix = vPhoneTheme === 'dark' ? '-dark.png' : '.png';
+        vimraPhoneMain.src = 'screenshots/' + pair.main + suffix;
+        vimraPhoneSide.src = 'screenshots/' + pair.side + suffix;
+        vimraPhoneMain.alt = 'Vimra Android ' + vPhoneView + ' screen in ' + vPhoneTheme + ' mode';
+      }
+
+      vPhoneBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vPhoneView = btn.dataset.vphone;
+          vPhoneBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          updateVimraPhones();
+        });
+      });
+
+      vThemeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vPhoneTheme = btn.dataset.vtheme;
+          vThemeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          updateVimraPhones();
+        });
+      });
+
+      /* 3. German Learning App Switcher */
+      const germanPairs = {
+        home: { main: 'screenshots/02-home.png', side: 'screenshots/06-fragen-ueben-answer.png', alt: 'German Learning App home screen' },
+        topics: { main: 'screenshots/04-fragen-ueben-overview.png', side: 'screenshots/03-my-facts.png', alt: 'German Learning App topics overview' },
+        question: { main: 'screenshots/05-fragen-ueben-question.png', side: 'screenshots/06-fragen-ueben-answer.png', alt: 'German Learning App practice question' },
+        answer: { main: 'screenshots/06-fragen-ueben-answer.png', side: 'screenshots/05-fragen-ueben-question.png', alt: 'German Learning App answer feedback' },
+        progress: { main: 'screenshots/07-progress.png', side: 'screenshots/01-who-is-practising.png', alt: 'German Learning App progress view' },
+        example: { main: 'screenshots/08-interview-example-answer.png', side: 'screenshots/04-fragen-ueben-overview.png', alt: 'German Learning App interview example answer' }
+      };
+      const germanPhoneMain = document.getElementById('germanPhoneMain');
+      const germanPhoneSide = document.getElementById('germanPhoneSide');
+      const gPhoneBtns = document.querySelectorAll('[data-gphone]');
+
+      gPhoneBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const pair = germanPairs[btn.dataset.gphone];
+          if (!pair) return;
+          germanPhoneMain.src = pair.main;
+          germanPhoneMain.alt = pair.alt;
+          germanPhoneSide.src = pair.side;
+          gPhoneBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      /* 4. Delivery Analytics Chart Switcher */
+      const deliveryImg = document.getElementById('deliveryImg');
+      const deliveryBtns = document.querySelectorAll('[data-delivery-src]');
+      deliveryBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          deliveryImg.src = btn.dataset.deliverySrc;
+          deliveryImg.alt = btn.dataset.deliveryAlt;
+          deliveryBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      /* Lightbox */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || 'Enlarged screenshot';
+        lightbox.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('.zoomable').forEach(function (img) {
+        img.addEventListener('click', function () {
+          openLightbox(img.src, img.alt);
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
