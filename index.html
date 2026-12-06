@@ -1024,8 +1024,43 @@
         </div>
 
         <div class="project-list">
-          <!-- 1. Vimra Health Dashboard -->
-          <article class="project-row" id="vimra" data-category="personal">
+          <!-- 1. Station 2947 -->
+          <article class="project-row" id="station2947" data-category="personal">
+            <div class="project-stage glow-station2947">
+              <div class="screen-frame" id="station2947Frame">
+                <img id="station2947Img" class="zoomable" src="screenshots/station2947-cover.jpg" alt="Station 2947 cover art showing the red Swiss cable car at dusk">
+              </div>
+              <div class="stage-bar">
+                <div class="switcher" role="group" aria-label="Station 2947 views">
+                  <button type="button" aria-pressed="true" data-s2947-src="screenshots/station2947-cover.jpg" data-s2947-alt="Station 2947 cover art showing the red Swiss cable car at dusk">Cover</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-cablecar.jpg" data-s2947-alt="Last cable car ascending the snowy Swiss valley">Cable car</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-quarters.jpg" data-s2947-alt="Inside the sealed Gratwand relay station living quarters">Station</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-avalanche.jpg" data-s2947-alt="Night avalanche above Seltenbach">Avalanche</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-office.jpg" data-s2947-alt="Ilse's office with 1980s snow bulletin binders">Office</button>
+                  <button type="button" aria-pressed="false" data-s2947-video="8nXnfJF5ij4">Play trailer</button>
+                </div>
+                <span id="station2947Hint">Click image to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Personal · Indie game · Nordgrat Games</p>
+              <h3 class="project-name">Station 2947</h3>
+              <p class="project-desc">
+                A quiet first-person mystery on a sealed Swiss mountain station in March 1987. Ride the last cable car up at dusk, bring the cold station back to life, and uncover who silenced the avalanche warning.
+              </p>
+              <ul class="project-points">
+                <li>Hands-on 1980s Swiss alpine equipment: generator, load board, radio, and tape deck</li>
+                <li>No combat, no jump scares, nothing supernatural — pure grounded investigation</li>
+                <li>English and German, built from reference photos of real Swiss mountain stations</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://youtu.be/8nXnfJF5ij4" target="_blank" rel="noopener">Watch trailer on YouTube</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Vimra Health Dashboard -->
+          <article class="project-row is-reversed" id="vimra" data-category="personal">
             <div class="project-stage glow-vimra">
               <div class="screen-frame">
                 <img id="vimraDashImg" class="zoomable" src="assets/vimra-start-dark.png" alt="Vimra Health Dashboard overview in dark mode">
@@ -1062,8 +1097,8 @@
             </div>
           </article>
 
-          <!-- 2. Vimra Android App -->
-          <article class="project-row is-reversed" id="vimra-android" data-category="personal">
+          <!-- 3. Vimra Android App -->
+          <article class="project-row" id="vimra-android" data-category="personal">
             <div class="project-stage glow-android">
               <div class="dual-phone-stage">
                 <div class="phone-primary">
@@ -1107,8 +1142,8 @@
             </div>
           </article>
 
-          <!-- 3. German Learning App -->
-          <article class="project-row" id="german" data-category="personal">
+          <!-- 4. German Learning App -->
+          <article class="project-row is-reversed" id="german" data-category="personal">
             <div class="project-stage glow-german">
               <div class="dual-phone-stage">
                 <div class="phone-primary">
@@ -1144,8 +1179,8 @@
             </div>
           </article>
 
-          <!-- 4. FretSync -->
-          <article class="project-row is-reversed" id="fretsync" data-category="personal">
+          <!-- 5. FretSync -->
+          <article class="project-row" id="fretsync" data-category="personal">
             <div class="project-stage glow-fretsync">
               <div class="screen-frame is-contain-dark">
                 <img id="fretsyncImg" class="zoomable" src="screenshots/fretsync-tab.jpg" alt="FretSync scrolling tab over waveform and live fretboard">
@@ -1178,8 +1213,8 @@
             </div>
           </article>
 
-          <!-- 5. DeskScribe -->
-          <article class="project-row" id="deskscribe" data-category="work">
+          <!-- 6. DeskScribe -->
+          <article class="project-row is-reversed" id="deskscribe" data-category="work">
             <div class="project-stage glow-deskscribe">
               <div class="screen-frame" id="deskscribeFrame">
                 <img id="deskscribeImg" class="zoomable" src="screenshots/deskscribe-app.png" alt="DeskScribe desktop app interface">
@@ -1211,8 +1246,8 @@
             </div>
           </article>
 
-          <!-- 6. Delivery Analytics -->
-          <article class="project-row is-reversed" id="delivery" data-category="work">
+          <!-- 7. Delivery Analytics -->
+          <article class="project-row" id="delivery" data-category="work">
             <div class="project-stage glow-delivery">
               <div class="screen-frame is-contain">
                 <img id="deliveryImg" class="zoomable" src="assets/delivery-pareto.png" alt="Delivery Analytics effort by category chart">
@@ -1240,41 +1275,6 @@
               <div class="project-links">
                 <a class="text-link" href="https://garetharlo.github.io/delivery-analytics/" target="_blank" rel="noopener">Read live report</a>
                 <a class="text-link" href="https://github.com/garetharlo/delivery-analytics" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7. Station 2947 -->
-          <article class="project-row" id="station2947" data-category="personal">
-            <div class="project-stage glow-station2947">
-              <div class="screen-frame" id="station2947Frame">
-                <img id="station2947Img" class="zoomable" src="screenshots/station2947-cover.jpg" alt="Station 2947 cover art showing the red Swiss cable car at dusk">
-              </div>
-              <div class="stage-bar">
-                <div class="switcher" role="group" aria-label="Station 2947 views">
-                  <button type="button" aria-pressed="true" data-s2947-src="screenshots/station2947-cover.jpg" data-s2947-alt="Station 2947 cover art showing the red Swiss cable car at dusk">Cover</button>
-                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-cablecar.jpg" data-s2947-alt="Last cable car ascending the snowy Swiss valley">Cable car</button>
-                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-quarters.jpg" data-s2947-alt="Inside the sealed Gratwand relay station living quarters">Station</button>
-                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-avalanche.jpg" data-s2947-alt="Night avalanche above Seltenbach">Avalanche</button>
-                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-office.jpg" data-s2947-alt="Ilse's office with 1980s snow bulletin binders">Office</button>
-                  <button type="button" aria-pressed="false" data-s2947-video="8nXnfJF5ij4">Play trailer</button>
-                </div>
-                <span id="station2947Hint">Click image to enlarge</span>
-              </div>
-            </div>
-            <div class="project-info">
-              <p class="project-meta">Personal · Indie game · Nordgrat Games</p>
-              <h3 class="project-name">Station 2947</h3>
-              <p class="project-desc">
-                A quiet first-person mystery on a sealed Swiss mountain station in March 1987. Ride the last cable car up at dusk, bring the cold station back to life, and uncover who silenced the avalanche warning.
-              </p>
-              <ul class="project-points">
-                <li>Hands-on 1980s Swiss alpine equipment: generator, load board, radio, and tape deck</li>
-                <li>No combat, no jump scares, nothing supernatural — pure grounded investigation</li>
-                <li>English and German, built from reference photos of real Swiss mountain stations</li>
-              </ul>
-              <div class="project-links">
-                <a class="text-link" href="https://youtu.be/8nXnfJF5ij4" target="_blank" rel="noopener">Watch trailer on YouTube</a>
               </div>
             </div>
           </article>
