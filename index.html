@@ -512,6 +512,23 @@
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(255, 115, 36, 0.2);
     }
 
+    .glow-station2947:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(245, 158, 11, 0.2);
+    }
+
+    .screen-frame iframe {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 0;
+      display: block;
+      background-color: #06070B;
+    }
+
+    .screen-frame.is-video {
+      cursor: default;
+    }
+
     /* Desktop Screenshot Frame — Glossy Glass Window */
     .screen-frame {
       position: relative;
@@ -959,10 +976,10 @@
         <div class="hero-head">
           <h1 class="hero-title">Things I built</h1>
           <p class="hero-copy">
-            Six real apps, dashboards, and service desk tools built with AI, shown with real dark-mode screenshots, reports, and charts.
+            Seven real games, apps, dashboards, and service desk tools built with AI, shown with real screenshots, trailers, reports, and charts.
           </p>
           <a href="#projects" class="primary-cta">
-            Explore the six builds
+            Explore the seven builds
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M10 4V16M5 11L10 16L15 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -995,10 +1012,10 @@
     <section class="section" id="projects">
       <div class="wrap">
         <div class="section-header">
-          <h2 class="section-title">Six projects in the wild</h2>
+          <h2 class="section-title">Seven projects in the wild</h2>
           <div class="segmented" role="radiogroup" aria-label="Filter projects">
             <input type="radio" name="projectFilter" id="filterAll" value="all" checked>
-            <label for="filterAll">All six</label>
+            <label for="filterAll">All seven</label>
             <input type="radio" name="projectFilter" id="filterPersonal" value="personal">
             <label for="filterPersonal">Personal</label>
             <input type="radio" name="projectFilter" id="filterWork" value="work">
@@ -1226,6 +1243,41 @@
               </div>
             </div>
           </article>
+
+          <!-- 7. Station 2947 -->
+          <article class="project-row" id="station2947" data-category="personal">
+            <div class="project-stage glow-station2947">
+              <div class="screen-frame" id="station2947Frame">
+                <img id="station2947Img" class="zoomable" src="screenshots/station2947-cover.jpg" alt="Station 2947 cover art showing the red Swiss cable car at dusk">
+              </div>
+              <div class="stage-bar">
+                <div class="switcher" role="group" aria-label="Station 2947 views">
+                  <button type="button" aria-pressed="true" data-s2947-src="screenshots/station2947-cover.jpg" data-s2947-alt="Station 2947 cover art showing the red Swiss cable car at dusk">Cover</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-cablecar.jpg" data-s2947-alt="Last cable car ascending the snowy Swiss valley">Cable car</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-quarters.jpg" data-s2947-alt="Inside the sealed Gratwand relay station living quarters">Station</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-avalanche.jpg" data-s2947-alt="Night avalanche above Seltenbach">Avalanche</button>
+                  <button type="button" aria-pressed="false" data-s2947-src="screenshots/station2947-office.jpg" data-s2947-alt="Ilse's office with 1980s snow bulletin binders">Office</button>
+                  <button type="button" aria-pressed="false" data-s2947-video="8nXnfJF5ij4">Play trailer</button>
+                </div>
+                <span id="station2947Hint">Click image to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Personal · Indie game · Nordgrat Games</p>
+              <h3 class="project-name">Station 2947</h3>
+              <p class="project-desc">
+                A quiet first-person mystery on a sealed Swiss mountain station in March 1987. Ride the last cable car up at dusk, bring the cold station back to life, and uncover who silenced the avalanche warning.
+              </p>
+              <ul class="project-points">
+                <li>Hands-on 1980s Swiss alpine equipment: generator, load board, radio, and tape deck</li>
+                <li>No combat, no jump scares, nothing supernatural — pure grounded investigation</li>
+                <li>English and German, built from reference photos of real Swiss mountain stations</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://youtu.be/8nXnfJF5ij4" target="_blank" rel="noopener">Watch trailer on YouTube</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1434,6 +1486,42 @@
           deliveryImg.src = btn.dataset.deliverySrc;
           deliveryImg.alt = btn.dataset.deliveryAlt;
           deliveryBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      /* 7. Station 2947 Switcher (Screenshots + Embedded YouTube Trailer) */
+      const s2947Frame = document.getElementById('station2947Frame');
+      const s2947Img = document.getElementById('station2947Img');
+      const s2947Hint = document.getElementById('station2947Hint');
+      const s2947Btns = document.querySelectorAll('[data-s2947-src], [data-s2947-video]');
+      let s2947Iframe = null;
+
+      s2947Btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          s2947Btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          if (btn.dataset.s2947Video) {
+            if (!s2947Iframe) {
+              s2947Iframe = document.createElement('iframe');
+              s2947Iframe.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.s2947Video + '?autoplay=1&rel=0';
+              s2947Iframe.title = 'Station 2947 Official Trailer';
+              s2947Iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+              s2947Iframe.allowFullscreen = true;
+              s2947Frame.appendChild(s2947Iframe);
+            }
+            s2947Img.style.display = 'none';
+            s2947Frame.classList.add('is-video');
+            s2947Hint.textContent = 'Playing on YouTube';
+          } else {
+            if (s2947Iframe) {
+              s2947Iframe.remove();
+              s2947Iframe = null;
+            }
+            s2947Img.src = btn.dataset.s2947Src;
+            s2947Img.alt = btn.dataset.s2947Alt;
+            s2947Img.style.display = '';
+            s2947Frame.classList.remove('is-video');
+            s2947Hint.textContent = 'Click image to enlarge';
+          }
         });
       });
 
