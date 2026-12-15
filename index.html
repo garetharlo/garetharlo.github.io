@@ -517,6 +517,11 @@
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(245, 158, 11, 0.2);
     }
 
+    .glow-lastcage:hover {
+      border-color: rgba(234, 179, 8, 0.58);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6), 0 0 44px rgba(234, 179, 8, 0.22);
+    }
+
     .screen-frame iframe {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -962,7 +967,8 @@
       <a href="#top" class="brand">Gareth<span class="brand-dot" aria-hidden="true"></span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#projects" id="navGames">Games</a></li>
+          <li><a href="#projects" id="navProjects">Projects</a></li>
           <li><a href="#how-i-build">How I build</a></li>
           <li><a href="https://github.com/garetharlo" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
@@ -976,10 +982,10 @@
         <div class="hero-head">
           <h1 class="hero-title">Things I built</h1>
           <p class="hero-copy">
-            Seven real games, apps, dashboards, and service desk tools built with AI, shown with real screenshots, trailers, reports, and charts.
+            Eight real games, apps, dashboards, and service desk tools built with AI, shown with real screenshots, trailers, reports, and charts.
           </p>
           <a href="#projects" class="primary-cta">
-            Explore the seven builds
+            Explore the eight builds
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M10 4V16M5 11L10 16L15 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -1012,10 +1018,12 @@
     <section class="section" id="projects">
       <div class="wrap">
         <div class="section-header">
-          <h2 class="section-title">Seven projects in the wild</h2>
+          <h2 class="section-title">Eight projects in the wild</h2>
           <div class="segmented" role="radiogroup" aria-label="Filter projects">
             <input type="radio" name="projectFilter" id="filterAll" value="all" checked>
-            <label for="filterAll">All seven</label>
+            <label for="filterAll">All eight</label>
+            <input type="radio" name="projectFilter" id="filterGames" value="games">
+            <label for="filterGames">Games</label>
             <input type="radio" name="projectFilter" id="filterPersonal" value="personal">
             <label for="filterPersonal">Personal</label>
             <input type="radio" name="projectFilter" id="filterWork" value="work">
@@ -1025,7 +1033,7 @@
 
         <div class="project-list">
           <!-- 1. Station 2947 -->
-          <article class="project-row" id="station2947" data-category="personal">
+          <article class="project-row" id="station2947" data-category="games">
             <div class="project-stage glow-station2947">
               <div class="screen-frame" id="station2947Frame">
                 <img id="station2947Img" class="zoomable" src="screenshots/station2947-cover.jpg" alt="Station 2947 cover art showing the red Swiss cable car at dusk">
@@ -1059,8 +1067,43 @@
             </div>
           </article>
 
-          <!-- 2. Vimra Health Dashboard -->
-          <article class="project-row is-reversed" id="vimra" data-category="personal">
+          <!-- 2. Last Cage -->
+          <article class="project-row is-reversed" id="lastcage" data-category="games">
+            <div class="project-stage glow-lastcage">
+              <div class="screen-frame">
+                <img id="lastcageImg" class="zoomable" src="screenshots/lastcage-cover.png" alt="Last Cage cover art — 1968 Swiss Alpine survival horror">
+              </div>
+              <div class="stage-bar">
+                <div class="switcher" role="group" aria-label="Last Cage views">
+                  <button type="button" aria-pressed="true" data-lc-src="screenshots/lastcage-cover.png" data-lc-alt="Last Cage cover art — 1968 Swiss Alpine survival horror">Cover</button>
+                  <button type="button" aria-pressed="false" data-lc-src="screenshots/lastcage-hoist.png" data-lc-alt="Last Cage 1968 Swiss Alpine Hoist House cabin and lift cage">Hoist house</button>
+                  <button type="button" aria-pressed="false" data-lc-src="screenshots/lastcage-adit.png" data-lc-alt="Level 1 Upper Adit curved granite tunnel with ore cart and gold vein">Upper adit</button>
+                  <button type="button" aria-pressed="false" data-lc-src="screenshots/lastcage-pump.png" data-lc-alt="Level 2 Central Pump Hall under an arched rock cavern vault">Pump gallery</button>
+                  <button type="button" aria-pressed="false" data-lc-src="screenshots/lastcage-wader.png" data-lc-alt="Drowned Sump Wader crouching in the flooded East Turbine tunnel">Sump wader</button>
+                  <button type="button" aria-pressed="false" data-lc-src="screenshots/lastcage-deepsump.png" data-lc-alt="Level 3 Flooded Cathedral Cavern and Valais Reserve Core">Deep sump</button>
+                </div>
+                <span>Click image to enlarge</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-meta">Games · First-person survival horror · Windows, Linux &amp; Android</p>
+              <h3 class="project-name">Last Cage</h3>
+              <p class="project-desc">
+                Descend into a flooded 1968 Swiss Alpine gold mine in Canton Valais. Haul as much gold as you dare, push clattering ore carts back to the lift, outsmart sound-hunting drowned miners, and ring the brass bell before the shaft drowns.
+              </p>
+              <ul class="project-points">
+                <li>Greed vs. survival: no artificial bag cap — every extra gold bar slows your stride and amplifies your footsteps</li>
+                <li>One persistent mine across three escalating depths with permanent shortcuts, 1968 circuit breakers, and rising floodwater</li>
+                <li>Built in Godot 4.7 and Blender with 2K sculpted rock tunnels, recorded Foley &amp; cello/horror stems, and English/German support</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/garetharlo/last-cage" target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Vimra Health Dashboard -->
+          <article class="project-row" id="vimra" data-category="personal">
             <div class="project-stage glow-vimra">
               <div class="screen-frame">
                 <img id="vimraDashImg" class="zoomable" src="assets/vimra-start-dark.png" alt="Vimra Health Dashboard overview in dark mode">
@@ -1352,15 +1395,36 @@
       const filterInputs = document.querySelectorAll('input[name="projectFilter"]');
       const projectRows = document.querySelectorAll('.project-row');
 
+      function applyProjectFilter(val) {
+        projectRows.forEach(function (row) {
+          const match = val === 'all' || row.dataset.category === val;
+          row.classList.toggle('is-hidden', !match);
+        });
+      }
+
       filterInputs.forEach(function (input) {
         input.addEventListener('change', function () {
-          const val = input.value;
-          projectRows.forEach(function (row) {
-            const match = val === 'all' || row.dataset.category === val;
-            row.classList.toggle('is-hidden', !match);
-          });
+          applyProjectFilter(input.value);
         });
       });
+
+      const navGames = document.getElementById('navGames');
+      const filterGames = document.getElementById('filterGames');
+      if (navGames && filterGames) {
+        navGames.addEventListener('click', function () {
+          filterGames.checked = true;
+          applyProjectFilter('games');
+        });
+      }
+
+      const navProjects = document.getElementById('navProjects');
+      const filterAll = document.getElementById('filterAll');
+      if (navProjects && filterAll) {
+        navProjects.addEventListener('click', function () {
+          filterAll.checked = true;
+          applyProjectFilter('all');
+        });
+      }
 
       /* 1. Vimra Dashboard Switcher (View + Dark/Light) */
       let dashView = 'start';
@@ -1522,6 +1586,17 @@
             s2947Frame.classList.remove('is-video');
             s2947Hint.textContent = 'Click image to enlarge';
           }
+        });
+      });
+
+      /* 8. Last Cage Screenshot Switcher */
+      const lastcageImg = document.getElementById('lastcageImg');
+      const lcBtns = document.querySelectorAll('[data-lc-src]');
+      lcBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lastcageImg.src = btn.dataset.lcSrc;
+          lastcageImg.alt = btn.dataset.lcAlt;
+          lcBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         });
       });
 
